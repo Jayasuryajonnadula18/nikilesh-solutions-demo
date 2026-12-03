@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+
+
+@theme {
+    --font-sans: "Inter", sans-serif;
+    --font-display: "Playfair Display", serif;
+    --font-bitcount: "Bitcount Single", monospace, sans-serif;
+    --font-cinzel: "Cinzel",serif;
+    --font-dmsans: "DM Sans", sans-serif;
+  }
+
+html {
+    scroll-behavior: smooth;
+}
+
+:target {
+    scroll-margin-block: 1.5rem;
+    animation: section-arrive 900ms ease-out;
+}
+
+@keyframes section-arrive {
+    0%, 100% {
+        outline: 2px solid transparent;
+        outline-offset: -2px;
+    }
+
+    35% {
+        outline: 2px solid rgb(101 0 11 / 0.22);
+        outline-offset: -4px;
+    }
+}
+
+#more-menu-button[aria-expanded="true"] span:first-child {
+    transform: translateY(6px) rotate(45deg);
+}
+
+#more-menu-button[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+#more-menu-button[aria-expanded="true"] span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+@keyframes more-menu-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-0.375rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#more-menu:not(.hidden) {
+    animation: more-menu-enter 160ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+#benefits-carousel {
+    scrollbar-width: none;
+}
+
+#benefits-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.rating-options {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.25rem;
+}
+
+.rating-options label {
+    color: #64748b;
+    cursor: pointer;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.rating-options input:checked + label,
+.rating-options label:has(~ input:checked),
+.rating-options label:hover,
+.rating-options label:has(~ label:hover) {
+    color: #b45309;
+}
+
+.rating-options input:focus-visible + label {
+    border-radius: 0.125rem;
+    outline: 2px solid #65000B;
+    outline-offset: 3px;
+}
+
+@keyframes brand-marquee-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.brand-marquee-window {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+
+.brand-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: brand-marquee-scroll 30s linear infinite;
+    will-change: transform;
+}
+
+.brand-marquee-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    padding-right: clamp(2.5rem, 6vw, 5rem);
+}
+
+.brand-logo {
+    display: block;
+    width: clamp(2.5rem, 4vw, 3rem);
+    height: clamp(2.5rem, 4vw, 3rem);
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.brand-marquee-window:hover .brand-marquee-track,
+.brand-marquee-window:focus-within .brand-marquee-track {
+    animation-play-state: paused;
+}
+
+.quick-contact {
+    transition: opacity 180ms ease, visibility 0s;
+}
+
+.quick-contact.is-obscured:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+@keyframes hero-copy-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-copy-enter {
+    animation: hero-copy-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+
+.hero-copy-position {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .hero-copy-position {
+        left: 2rem;
+        right: auto;
+        bottom: 2rem;
+    }
+}
+
+.hero-fixed-background {
+    background-image: url("../assets/optimized/hero.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+@keyframes stats-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#stats-ribbon.stats-ready:not(.is-visible) .stat-item {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+#stats-ribbon.is-visible .stat-item {
+    animation: stats-reveal 600ms ease-out both;
+}
+
+#stats-ribbon.is-visible .stat-item:nth-child(2) {
+    animation-delay: 180ms;
+}
+
+#stats-ribbon.is-visible .stat-item:nth-child(3) {
+    animation-delay: 360ms;
+}
+
+@keyframes staggered-card-reveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#service-card-grid.services-ready:not(.is-visible) .service-card {
+    opacity: 0;
+}
+
+#service-card-grid.is-visible .service-card {
+    animation: staggered-card-reveal 500ms ease-out both;
+}
+
+#service-card-grid.is-visible .service-card:nth-child(2) {
+    animation-delay: 160ms;
+}
+
+#service-card-grid.is-visible .service-card:nth-child(3) {
+    animation-delay: 320ms;
+}
+
+#benefits-carousel.benefits-ready:not(.is-visible) .benefit-card {
+    opacity: 0;
+}
+
+#benefits-carousel.is-visible .benefit-card {
+    animation: staggered-card-reveal 500ms ease-out both;
+}
+
+#benefits-carousel.is-visible .benefit-card:nth-child(2) {
+    animation-delay: 160ms;
+}
+
+#benefits-carousel.is-visible .benefit-card:nth-child(3) {
+    animation-delay: 320ms;
+}
+
+#benefits-carousel.is-visible .benefit-card:nth-child(4) {
+    animation-delay: 480ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    :target {
+        animation: none;
+    }
+
+    #more-menu:not(.hidden) {
+        animation: none;
+    }
+
+    .hero-copy-enter {
+        animation: none;
+    }
+
+    .hero-fixed-background {
+        background-attachment: scroll;
+    }
+
+    #stats-ribbon.stats-ready:not(.is-visible) .stat-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    #stats-ribbon.is-visible .stat-item {
+        animation: none;
+    }
+
+    #service-card-grid.services-ready:not(.is-visible) .service-card {
+        opacity: 1;
+    }
+
+    #service-card-grid.is-visible .service-card {
+        animation: none;
+    }
+
+    #benefits-carousel.benefits-ready:not(.is-visible) .benefit-card {
+        opacity: 1;
+    }
+
+    #benefits-carousel.is-visible .benefit-card {
+        animation: none;
+    }
+
+    .brand-marquee-window {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .brand-marquee-track {
+        animation: none;
+        will-change: auto;
+    }
+
+    .brand-marquee-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .quick-contact,
+    .quick-contact.is-obscured:not(:focus-within) {
+        transition: none;
+    }
+}
