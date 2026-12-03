@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Nikilesh Solution">
+  <!-- Deep navy-slate squircle -->
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Left pillar + seamless diagonal in crisp white (flush at x=39, zero overhang) -->
+  <path d="M18 47V17h7l14 19.5V47L25 27.5V47h-7Z" fill="#F8FAFC"/>
+
+  <!-- Right pillar flush with diagonal at x=39..46, y=26..47 -->
+  <path d="M39 27.2c0-.66.54-1.2 1.2-1.2h4.6c.66 0 1.2.54 1.2 1.2V47h-7V27.2Z" fill="#2563EB"/>
+
+  <!-- Emerald rounded-square cap aligned at x=39..46, y=17..24 -->
+  <rect x="39" y="17" width="7" height="7" rx="1.8" fill="#22C55E"/>
+</svg>
