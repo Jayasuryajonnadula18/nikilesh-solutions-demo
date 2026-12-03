@@ -4,8 +4,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Nikilesh Solutions:Your one stop destination for every laptop repair's.</title>
+        <link rel="preload" as="image" href="./assets/optimized/hero.avif" type="image/avif" fetchpriority="high">
         <link rel="icon" type="image/png" href="favicon.svg">
-        <link href="./dist/output.css?v=5" rel="stylesheet">
+        <link href="./dist/output.css?v=6" rel="stylesheet">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Cinzel:wght@400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
             <span class="font-bitcount font-light text-white text-sm">Affordable fixes</span>
             <span class="font-bitcount font-light text-white text-sm">Expert technicians</span>
         </div>
-        <nav class="sticky relative z-50 flex h-20 w-full items-center justify-between border border-white/20 bg-white/70 px-3 shadow-xl backdrop-blur-[18px] backdrop-saturate-180 sm:px-5 lg:px-8">
+        <nav class="sticky relative z-50 flex h-20 w-full items-center justify-between border border-white/20 bg-white/70 px-3 shadow-xl backdrop-blur-sm backdrop-saturate-150 sm:px-5 lg:px-8">
             <div class="flex items-center gap-0.5">
                 <button id="more-menu-button" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="more-menu" class="flex flex-col gap-1 rounded-md p-2 transition-colors hover:bg-[#F0E4E4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65000B]">
                     <span class="h-0.5 w-5 rounded bg-[#65000B] transition duration-200 ease-in-out motion-reduce:transition-none"></span>
@@ -66,7 +67,11 @@
                 
             </div>
         </nav>
-        <section id="hero" class="hero-fixed-background relative h-[65vh] w-full overflow-hidden bg-slate-400">
+        <section id="hero" class="relative h-[65vh] w-full overflow-hidden bg-slate-400">
+            <picture class="absolute inset-0">
+                <source srcset="./assets/optimized/hero.avif" type="image/avif">
+                <img src="./assets/optimized/hero.jpg" alt="" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-center">
+            </picture>
             <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent"></div>
             <div class="hero-copy-enter hero-copy-position">
                 <h2 class="max-w-3xl font-serif text-2xl font-light leading-tight text-white sm:text-3xl">Professional Laptop Repairs Right Here in Your Community.</h2>
@@ -92,7 +97,10 @@
 
                 <div id="service-card-grid" class="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-4 lg:grid-cols-3">
                     <article class="service-card group flex h-full flex-col overflow-hidden rounded-[calc(0.5rem+1.25rem)] border border-[#65000B]/10 bg-white/80 shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2 lg:col-span-1 sm:rounded-[calc(0.5rem+1.5rem)]">
-                        <img src="./assets/optimized/service-repair.jpg" alt="Technician repairing an open laptop with a screwdriver" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+                        <picture class="block">
+                            <source srcset="./assets/optimized/service-repair.avif" type="image/avif">
+                            <img src="./assets/optimized/service-repair.jpg" alt="Technician repairing an open laptop with a screwdriver" loading="eager" decoding="async" class="aspect-[4/3] w-full object-cover">
+                        </picture>
                         <div class="flex flex-1 flex-col p-5 sm:p-6">
                             <h3 class="font-display text-xl font-semibold text-slate-900">Laptop repair</h3>
                             <p class="mt-2 font-dmsans text-sm leading-relaxed text-slate-600 sm:text-base">Repairs for screen, keyboard, battery, charging, and motherboard problems.</p>
@@ -103,7 +111,10 @@
                     </article>
 
                     <article class="service-card group flex h-full flex-col overflow-hidden rounded-[calc(0.5rem+1.25rem)] border border-[#65000B]/10 bg-white/80 shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2 lg:col-span-1 sm:rounded-[calc(0.5rem+1.5rem)]">
-                        <img src="./assets/optimized/service-accessories.jpg" alt="Laptop accessories including a keyboard, speaker, power banks, and charger" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+                        <picture class="block">
+                            <source srcset="./assets/optimized/service-accessories.avif" type="image/avif">
+                            <img src="./assets/optimized/service-accessories.jpg" alt="Laptop accessories including a keyboard, speaker, power banks, and charger" loading="eager" decoding="async" class="aspect-[4/3] w-full object-cover">
+                        </picture>
                         <div class="flex flex-1 flex-col p-5 sm:p-6">
                             <h3 class="font-display text-xl font-semibold text-slate-900">Accessories</h3>
                             <p class="mt-2 font-dmsans text-sm leading-relaxed text-slate-600 sm:text-base">Chargers, keyboards, mice, laptop bags, and storage options.</p>
@@ -114,7 +125,10 @@
                     </article>
 
                     <article class="service-card group flex h-full flex-col overflow-hidden rounded-[calc(0.5rem+1.25rem)] border border-[#65000B]/10 bg-white/80 shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2 sm:col-start-2 lg:col-span-1 lg:col-start-auto sm:rounded-[calc(0.5rem+1.5rem)]">
-                        <img src="./assets/optimized/service-software.jpg" alt="USB drive being connected beside a laptop" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
+                        <picture class="block">
+                            <source srcset="./assets/optimized/service-software.avif" type="image/avif">
+                            <img src="./assets/optimized/service-software.jpg" alt="USB drive being connected beside a laptop" loading="eager" decoding="async" class="aspect-[4/3] w-full object-cover">
+                        </picture>
                         <div class="flex flex-1 flex-col p-5 sm:p-6">
                             <h3 class="font-display text-xl font-semibold text-slate-900">Software installation</h3>
                             <p class="mt-2 font-dmsans text-sm leading-relaxed text-slate-600 sm:text-base">Windows setup, drivers, essential apps, and virus cleanup.</p>
@@ -172,7 +186,10 @@
                 <div id="benefits-carousel" class="grid grid-flow-col auto-cols-[85%] gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto pt-4 pb-8 sm:auto-cols-[48%] lg:auto-cols-[30vw]" role="region" aria-label="Why choose us" aria-roledescription="carousel" tabindex="0">
                     
                     <article class="benefit-card relative snap-start overflow-hidden rounded-2xl bg-slate-900 aspect-[8/13] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
-                        <img src="./assets/optimized/benefit-affordable.jpg" alt="Hands using a calculator to review repair pricing" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        <picture class="block h-full w-full">
+                            <source srcset="./assets/optimized/benefit-affordable.avif" type="image/avif">
+                            <img src="./assets/optimized/benefit-affordable.jpg" alt="Hands using a calculator to review repair pricing" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        </picture>
                         <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent"></div>
                         <div class="absolute inset-x-0 top-0 p-5 text-white sm:p-7">
                             <p class="mb-3 text-sm font-medium text-white/80 sm:text-base">Affordable Pricing</p>
@@ -181,7 +198,10 @@
                     </article>
 
                     <article class="benefit-card relative snap-start overflow-hidden rounded-2xl bg-slate-900 aspect-[8/13] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
-                        <img src="./assets/optimized/benefit-technicians.jpg" alt="Technician working on a laptop" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        <picture class="block h-full w-full">
+                            <source srcset="./assets/optimized/benefit-technicians.avif" type="image/avif">
+                            <img src="./assets/optimized/benefit-technicians.jpg" alt="Technician working on a laptop" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        </picture>
                         <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent"></div>
                         <div class="absolute inset-x-0 top-0 p-5 text-white sm:p-7">
                             <p class="mb-3 text-sm font-medium text-white/80 sm:text-base">Honest Review</p>
@@ -190,7 +210,10 @@
                     </article>
 
                     <article class="benefit-card relative snap-start overflow-hidden rounded-2xl bg-slate-900 aspect-[8/13] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
-                        <img src="./assets/optimized/benefit-warranty.jpg" alt="Customer reviewing a repair agreement" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        <picture class="block h-full w-full">
+                            <source srcset="./assets/optimized/benefit-warranty.avif" type="image/avif">
+                            <img src="./assets/optimized/benefit-warranty.jpg" alt="Customer reviewing a repair agreement" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        </picture>
                         <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent"></div>
                         <div class="absolute inset-x-0 top-0 p-5 text-white sm:p-7">
                             <p class="mb-3 text-sm font-medium text-white/80 sm:text-base">Repair Warranty</p>
@@ -199,7 +222,10 @@
                     </article>
 
                     <article class="benefit-card relative snap-start overflow-hidden rounded-2xl bg-slate-900 aspect-[8/13] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
-                        <img src="./assets/optimized/benefit-privacy.jpg" alt="Laptop screens displaying private information" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        <picture class="block h-full w-full">
+                            <source srcset="./assets/optimized/benefit-privacy.avif" type="image/avif">
+                            <img src="./assets/optimized/benefit-privacy.jpg" alt="Laptop screens displaying private information" loading="lazy" decoding="async" class="block h-full w-full object-cover">
+                        </picture>
                         <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-transparent"></div>
                         <div class="absolute inset-x-0 top-0 p-5 text-white sm:p-7">
                             <p class="mb-3 text-sm font-medium text-white/80 sm:text-base">Your Data Is Safe</p>
@@ -575,6 +601,7 @@
                 if (brandMarquee) {
                     const brandVisibilityObserver = new IntersectionObserver(([entry]) => {
                         brandVisible = entry.isIntersecting;
+                        brandMarquee.classList.toggle("is-visible", brandVisible);
                         updateQuickContactVisibility();
                     }, { threshold: 0.1 });
                     brandVisibilityObserver.observe(brandMarquee);
