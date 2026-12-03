@@ -110,7 +110,10 @@ html {
     display: flex;
     width: max-content;
     animation: brand-marquee-scroll 30s linear infinite;
-    will-change: transform;
+}
+
+.brand-marquee-window:not(.is-visible) .brand-marquee-track {
+    animation-play-state: paused;
 }
 
 .brand-marquee-group {
@@ -174,13 +177,6 @@ html {
         right: auto;
         bottom: 2rem;
     }
-}
-
-.hero-fixed-background {
-    background-image: url("../assets/optimized/hero.jpg");
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
 }
 
 @keyframes stats-reveal {
@@ -273,10 +269,6 @@ html {
 
     .hero-copy-enter {
         animation: none;
-    }
-
-    .hero-fixed-background {
-        background-attachment: scroll;
     }
 
     #stats-ribbon.stats-ready:not(.is-visible) .stat-item {
